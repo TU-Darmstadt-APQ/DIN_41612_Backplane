@@ -28,6 +28,11 @@ repos:
     rev: c8ab4a5b21bac924d106e3103dd7c979fdd0f9bc  # frozen: 6.0.1
     hooks:
     -   id: isort
+-   repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
+    hooks:
+        # Checks the GitHub workflows, including their shell scripts if shellcheck is installed
+    -   id: actionlint
 -   repo: local
     hooks:
     -   id: pylint

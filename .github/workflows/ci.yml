@@ -42,19 +42,19 @@ jobs:
       - name: Parse repository name
         id: repo-basename
         run: |
-          echo "value=$(basename ${{ github.repository }})" >> $GITHUB_OUTPUT
+          echo "value=$(basename ${{ github.repository }})" >> "$GITHUB_OUTPUT"
         shell: bash
 
       - name: Extract schematic revision
         id: extract_sch_revision
         run: |
-          echo "value=$(perl -0777 -ne "print /\(title_block.+\(rev \"(.+?)\"\)/sg" ${{ env.SCHEMATIC_FILE }})" >>${GITHUB_OUTPUT}
+          echo "value=$(perl -0777 -ne "print /\(title_block.+\(rev \"(.+?)\"\)/sg" ${{ env.SCHEMATIC_FILE }})" >>"${GITHUB_OUTPUT}"
         shell: bash
 
       - name: Extract PCB revision
         id: extract_pcb_revision
         run: |
-          echo "value=$(perl -0777 -ne "print /\(title_block.+\(rev \"(.+?)\"\)/sg" ${{ env.PCB_FILE }})" >>${GITHUB_OUTPUT}
+          echo "value=$(perl -0777 -ne "print /\(title_block.+\(rev \"(.+?)\"\)/sg" ${{ env.PCB_FILE }})" >>"${GITHUB_OUTPUT}"
         shell: bash
 
       - name: Test if the revision number was extracted

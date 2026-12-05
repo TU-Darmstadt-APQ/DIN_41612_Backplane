@@ -36,13 +36,13 @@ jobs:
       - name: Strip file extension
         id: filename
         run: |
-          echo "value=$(echo ${{ env.TEX_FILE }} | sed -e 's/\.[^.]*$//')" >> $GITHUB_OUTPUT
+          echo "value=$(echo ${{ env.TEX_FILE }} | sed -e 's/\.[^.]*$//')" >> "$GITHUB_OUTPUT"
         shell: bash
 
       - name: Set PDF output filename
         id: output-filename
         run: |
-          echo "value=${{ steps.filename.outputs.value }}.pdf" >> $GITHUB_OUTPUT
+          echo "value=${{ steps.filename.outputs.value }}.pdf" >> "$GITHUB_OUTPUT"
         shell: bash
 
       - name: Rename PDF
