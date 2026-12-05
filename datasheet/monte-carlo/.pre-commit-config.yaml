@@ -3,7 +3,7 @@
 files: ^datasheet/monte-carlo
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: cef0300fd0fc4d2a87a85fa2093c6b283ea36f4b  # frozen: v5.0.0
     hooks:
         # Check for invalid files
     -   id: check-toml
@@ -15,17 +15,17 @@ repos:
         args: [--fix=lf]
     -   id: check-executables-have-shebangs
 -   repo: https://github.com/psf/black
-    rev: 25.1.0
+    rev: 8a737e727ac5ab2f1d4cf5876720ed276dc8dc4b  # frozen: 25.1.0
     hooks:
     -   id: black
         args: [--line-length=120]
 -   repo: https://github.com/asottile/blacken-docs
-    rev: 1.19.1
+    rev: 0bc601e0cc771b26b206a46d3b298ef951b43c7c  # frozen: 1.19.1
     hooks:
     -   id: blacken-docs
         args: [--line-length=120]
 -   repo: https://github.com/PyCQA/isort
-    rev: 6.0.1
+    rev: c8ab4a5b21bac924d106e3103dd7c979fdd0f9bc  # frozen: 6.0.1
     hooks:
     -   id: isort
 -   repo: local
@@ -38,6 +38,6 @@ repos:
         require_serial: true
         args: [--max-line-length=120]
 -   repo: https://github.com/pre-commit/mirrors-mypy
-    rev: 'v1.15.0'
+    rev: f40886d54c729f533f864ed6ce584e920feb0af7  # frozen: v1.15.0
     hooks:
     -   id: mypy
